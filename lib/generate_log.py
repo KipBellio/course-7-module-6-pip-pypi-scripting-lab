@@ -2,7 +2,6 @@ import requests
 from datetime import datetime
 
 def generate_log(log_data):
-    """Takes a list of strings, writes to a dated file, and returns the filename."""
     if not isinstance(log_data, list):
         raise ValueError("Input must be a list")
         
@@ -15,7 +14,6 @@ def generate_log(log_data):
     return filename
 
 def fetch_data():
-    """Fetches data from a public API."""
     response = requests.get("https://jsonplaceholder.typicode.com/posts/1")
     if response.status_code == 200:
         return response.json()
