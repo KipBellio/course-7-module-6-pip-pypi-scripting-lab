@@ -8,20 +8,12 @@ def fetch_data():
         return response.json()
     return {}
 
-def write_log(filename, log_data):
-    """Writes a list of log entries to a text file."""
-    with open(filename, "w") as file:
-        for entry in log_data:
-            file.write(f"{entry}\n")
-    print(f"Log written to {filename}")
-
-if __name__ == "__main__":
-    # 1. Fetch API data
+def generate_log():
+    """Main function that fetches data and writes the log file."""
     post = fetch_data()
     title = post.get("title", "No title found")
     print("Fetched Post Title:", title)
     
-    # 2. Prepare log data
     log_data = [
         "User logged in", 
         "User updated profile", 
@@ -29,6 +21,13 @@ if __name__ == "__main__":
         f"Fetched API post: {title}"
     ]
     
-    # 3. Generate filename and write log
     filename = f"log_{datetime.now().strftime('%Y%m%d')}.txt"
-    write_log(filename, log_data)
+    
+    with open(filename, "w") as file:
+        for entry in log_data:
+            file.write(f"{entry}\n")
+            
+    print(f"Log written to {filename}")
+
+if __name__ == "__main__":
+    generate_log()
